@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Courses</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<img src="{{ url_for('static', filename='courses_bj.jpg') }}" class="bg-image">
+
+<div class="overlay">
+
+<button class="back-btn" onclick="goBack()">⬅</button>
+<h1 style="color:red;">THIS IS COURSES PAGE</h1>
+
+<h1 class="title">Courses after {{ stream }}</h1>
+
+<div class="btn-group">
+
+{% for item in options %}
+
+<button class="btn"
+onclick="location.href='/info/{{ item }}'">
+{{ item }}
+</button>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<script>
+function goBack(){
+    window.history.back();
+}
+</script>
+
+</body>
+</html>

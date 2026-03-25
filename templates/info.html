@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ stream }} Info</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<img src="{{ url_for('static', filename='info_bj.jpg') }}" class="bg-image">
+
+<div class="overlay">
+
+<button class="back-btn" onclick="goBack()">⬅</button>
+
+<h1 class="title">{{ stream }} Information</h1>
+
+<div class="details">
+
+<h2>Subjects:</h2>
+<ul>
+{% for s in data.subjects %}
+<li>{{ s }}</li>
+{% endfor %}
+</ul>
+
+<h2>Entrance Exams:</h2>
+
+{% for exam in data.exams %}
+
+<h3>{{ exam.name }}</h3>
+<p><b>Use:</b> {{ exam.use }}</p>
+
+<p><b>Colleges:</b></p>
+<ul>
+{% for c in exam.colleges %}
+<li>{{ c }}</li>
+{% endfor %}
+</ul>
+
+{% endfor %}
+
+</div>
+
+<button class="course-btn"
+onclick="goNext()">
+Next →
+</button>
+
+<script>
+function goNext(){
+
+    let stream = "{{ stream }}";
+
+    // 🔥 logic
+    if(stream === "MPC" || stream === "BiPC" || stream === "CEC"){
+        window.location.href = "/specialization/" + stream;
+    } 
+    else {
+        window.location.href = "/streams/" + stream;
+    }
+}
+</script>
+</script>
+
+</body>
+</html>

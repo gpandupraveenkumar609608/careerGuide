@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Career Details</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<img src="{{ url_for('static', filename='class_bg.jpg') }}" class="bg-image">
+
+<div class="overlay">
+
+<button class="back-btn" onclick="goBack()">⬅</button>
+
+<h1 class="title">{{ spec }} Career 🚀</h1>
+
+<div class="details">
+
+<h3>📌 About Career:</h3>
+<p>{{ data.description }}</p>
+
+<h3>🧠 Skills Required:</h3>
+<ul>
+{% for s in data.skills %}
+<li>{{ s }}</li>
+{% endfor %}
+</ul>
+
+<h3>💼 Job Roles:</h3>
+<ul>
+{% for j in data.jobs %}
+<li>{{ j }}</li>
+{% endfor %}
+</ul>
+
+<h3>💰 Salary (India):</h3>
+<p>{{ data.salary_india }}</p>
+
+<h3>🌍 Salary (Abroad):</h3>
+<p>{{ data.salary_foreign }}</p>
+
+<h3>🏢 Top Companies:</h3>
+<ul>
+{% for c in data.companies %}
+<li>{{ c }}</li>
+{% endfor %}
+</ul>
+
+<h3>📈 Future Scope:</h3>
+<p>{{ data.future }}</p>
+
+<h3>🔥 How to Start:</h3>
+<p>{{ data.start }}</p>
+
+</div>
+
+</div>
+
+<script>
+function goBack(){
+    window.history.back();
+}
+</script>
+
+</body>
+</html>

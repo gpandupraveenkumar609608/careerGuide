@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Specialization</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<img src="{{ url_for('static', filename='specialization_bj.jpg') }}" class="bg-image">
+
+<div class="overlay">
+
+<button class="back-btn" onclick="goBack()">⬅</button>
+
+<h1 class="title">Choose Your Course After {{ branch }}</h1>
+
+<div class="btn-group">
+{% for item in options %}
+
+<!-- 🔥 UPDATED BUTTON -->
+<button class="course-btn"
+onclick="location.href='/branches/{{ item }}'">
+{{ item }}
+</button>
+
+{% endfor %}
+</div>
+
+</div>
+
+<script>
+function goBack(){
+    window.history.back();
+}
+</script>
+
+</body>
+</html>

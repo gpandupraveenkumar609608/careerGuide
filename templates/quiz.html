@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Career Quiz</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<img src="{{ url_for('static', filename='class_bg.jpg') }}" class="bg-image">
+
+<div class="overlay">
+
+<h1 class="title">Quick Career Quiz 🎯</h1>
+
+<h2 id="question">What do you like?</h2>
+
+<div class="btn-group" id="options"></div>
+
+</div>
+
+<script>
+
+let step = 0;
+let answers = {};
+
+let questions = [
+    {
+        q: "What do you like?",
+        options: ["Coding", "Biology", "Business", "Machines"]
+    },
+    {
+        q: "Favorite subject?",
+        options: ["Maths", "Physics", "Biology", "Commerce"]
+    },
+    {
+        q: "Your goal?",
+        options: ["High Salary", "Helping People", "Own Business", "Core Job"]
+    }
+];
+
+function loadQuestion(){
+    document.getElementById("question").innerText = questions[step].q;
+
+    let box = document.getElementById("options");
+    box.innerHTML = "";
+
+    questions[step].options.forEach(opt => {
+        let btn = document.createElement("button");
+        btn.className = "course-btn";
+        btn.innerText = opt;
+
+        btn.onclick = () => nextStep(opt);
+
+        box.appendChild(btn);
+    });
+}
+
+function nextStep(answer){
+    answers["q"+step] = answer;
+    step++;
+
+    if(step < questions.length){
+        loadQuestion();
+    } else {
+        finishQuiz();
+    }
+}
+
+function finishQuiz(){
+    let result = "coding";
+
+    if(answers.q0 === "Biology") result = "biology";
+    else if(answers.q0 === "Business") result = "business";
+    else if(answers.q0 === "Machines") result = "core";
+
+    window.location.href = "/recommend/" + result;
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

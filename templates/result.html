@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Career Path</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<img src="{{ url_for('static', filename='class_bg.jpg') }}" class="bg-image">
+
+<div class="overlay">
+
+<h1 class="title">Your Career Path 🚀</h1>
+
+<h2 style="color:white;">{{ data.message }}</h2>
+
+<br>
+
+<h3 style="color:#00eaff;">📘 Academic Flow:</h3>
+
+<div>
+{% for step in data.flow %}
+<div class="path-step">{{ step }}</div>
+{% endfor %}
+</div>
+
+<br>
+
+<h3 style="color:#00eaff;">🧠 Skills Needed:</h3>
+<ul class="details">
+{% for s in data.skills %}
+<li>{{ s }}</li>
+{% endfor %}
+</ul>
+
+<br>
+
+<h3 style="color:#00eaff;">💼 Job Roles:</h3>
+<ul class="details">
+{% for j in data.jobs %}
+<li>{{ j }}</li>
+{% endfor %}
+</ul>
+
+<br><br>
+
+<h2 style="color:lightgreen;">
+👉 Now you have clarity about your future 🎯
+</h2>
+
+</div>
+
+</body>
+</html>

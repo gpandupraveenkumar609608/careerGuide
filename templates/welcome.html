@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Career Guide</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<img src="{{ url_for('static', filename='welcome_bj.jpg') }}" class="bg-image">
+
+<div class="overlay">
+
+    <h1 class="title"> Welcome to Career Guider</h1>
+
+    <!-- SEARCH -->
+    <div class="search-container">
+        <input type="text" id="searchBox"
+               placeholder="Search career (e.g AIML)"
+               class="search"
+               onkeyup="showSuggestions()">
+
+        <div id="suggestions" class="suggestions-box"></div>
+    </div>
+
+    <br>
+
+    <button class="btn" onclick="searchCareer()">Search</button>
+
+    <br><br>
+
+    <!-- 🔥 NEW BUTTON ADDED -->
+    <button class="btn" onclick="location.href='/quiz'">
+    Get Recommendation 🔥
+</button>
+        Get Recommendation 🔥
+    </button>
+
+    <br><br>
+
+    <button class="btn" onclick="enterApp()">Enter</button>
+
+</div>
+
+<script>
+
+let careers = [
+    "AIML", "Data Science", "Cyber Security",
+    "Cloud Computing", "Full Stack Development",
+    "Embedded Systems", "VLSI", "IoT",
+    "Robotics", "Mechanical", "Civil",
+    "MBBS", "BDS", "Pharmacy",
+    "Finance", "Business Analytics"
+];
+
+function showSuggestions(){
+    let input = document.getElementById("searchBox").value.toLowerCase();
+    let box = document.getElementById("suggestions");
+
+    box.innerHTML = "";
+
+    if(input === "") return;
+
+    let filtered = careers.filter(c =>
+        c.toLowerCase().includes(input)
+    );
+
+    filtered.forEach(item => {
+        let div = document.createElement("div");
+        div.innerText = item;
+        div.onclick = () => selectSuggestion(item);
+        box.appendChild(div);
+    });
+}
+
+function selectSuggestion(value){
+    document.getElementById("searchBox").value = value;
+    document.getElementById("suggestions").innerHTML = "";
+}
+
+function searchCareer(){
+    let val = document.getElementById("searchBox").value.trim();
+
+    if(val === ""){
+        alert("Enter something!");
+        return;
+    }
+
+    window.location.href = "/search/" + val;
+}
+
+function enterApp(){
+    window.location.href = "/class";
+}
+
+</script>
+
+</body>
+</html>

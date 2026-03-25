@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Select Interest</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<img src="{{ url_for('static', filename='newpic_bj.jpg') }}" class="bg-image">
+
+<div class="overlay">
+
+<h1 class="title">Choose Your Interest 🎯</h1>
+
+<div class="btn-group">
+
+<button class="course-btn" onclick="go('coding')">Coding 💻</button>
+<button class="course-btn" onclick="go('medical')">Medical 🏥</button>
+<button class="course-btn" onclick="go('business')">Business 💼</button>
+<button class="course-btn" onclick="go('engineering')">Engineering ⚙</button>
+
+</div>
+
+</div>
+
+<script>
+function go(val){
+    window.location.href = "/recommend/" + val;
+}
+</script>
+
+</body>
+</html>

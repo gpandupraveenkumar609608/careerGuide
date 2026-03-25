@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Journey</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<img src="{{ url_for('static', filename='class_bg.jpg') }}" class="bg-image">
+
+<div class="overlay">
+
+<h1 class="title">Your Career Journey 🚀</h1>
+
+<h2 id="stepTitle"></h2>
+
+<div class="btn-group" id="options"></div>
+
+</div>
+
+<script>
+
+// ✅ Get path safely
+let path = JSON.parse(localStorage.getItem("journey") || "[]");
+
+// ✅ Get step from Flask
+let step = {{ step }};
+
+// ✅ Step titles
+let titles = [
+    "Choose Your Level",
+    "Choose Your Stream",
+    "Choose Your Course",
+    "Choose Your Branch",
+    "Choose Specialization"
+];
+
+// 🛑 If no data
+if(path.length === 0){
+    document.getElementById("stepTitle").innerText = "No Journey Found ❌";
+}
+else{
+
+    // Set title
+    document.getElementById("stepTitle").innerText = titles[step] || "Next Step";
+
+    let box = document.getElementById("options");
+
+    let current = path[step];
+
+    // 🛑 If undefined
+    if(!current){
+        document.getElementById("stepTitle").innerText = "Something went wrong ❌";
+    }
+    else{
+
+        // Create button
+        let btn = document.createElement("button");
+        btn.className = "course-btn";
+        btn.innerText = current;
+
+        btn.onclick = function(){
+            nextStep();
+        };
+
+        box.appendChild(btn);
+    }
+}
+
+// ✅ Move to next step
+function nextStep(){
+
+    if(step + 1 < path.length){
+        window.location.href = "/journey/" + (step + 1);
+    }
+    else{
+        // Final page
+        window.location.href = "/details/" + path[path.length - 1];
+    }
+
+}
+
+</script>
+
+</body>
+</html>

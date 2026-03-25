@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Career Details</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<img src="{{ url_for('static', filename='tech_bj.jpg') }}" class="bg-image">
+
+<div class="overlay">
+
+<h1 class="title">{{ role }}</h1>
+
+<h3 style="color:#00eaff;">📘 Academic Path:</h3>
+
+{% for step in data.path %}
+<div class="path-step">{{ step }}</div>
+{% endfor %}
+
+<br>
+
+<h3 style="color:#00eaff;">🏫 Best Colleges:</h3>
+<ul class="details">
+{% for c in data.colleges %}
+<li>{{ c }}</li>
+{% endfor %}
+</ul>
+
+<br>
+
+<h3 style="color:#00eaff;">🧠 Skills:</h3>
+<ul class="details">
+{% for s in data.skills %}
+<li>{{ s }}</li>
+{% endfor %}
+</ul>
+
+<br>
+
+<h3 style="color:#00eaff;">💰 Salary:</h3>
+<p style="color:white;">India: {{ data.salary_india }}</p>
+<p style="color:white;">Abroad: {{ data.salary_foreign }}</p>
+
+<br>
+
+<h3 style="color:#00eaff;">🚀 Future Scope:</h3>
+<p style="color:white;">{{ data.future }}</p>
+
+</div>
+
+</body>
+</html>

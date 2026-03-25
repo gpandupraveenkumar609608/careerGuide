@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Search Results</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<img src="{{ url_for('static', filename='class_bg.jpg') }}" class="bg-image">
+
+<div class="overlay">
+
+<h1 class="title">{{ query }} Careers</h1>
+
+<div class="btn-group">
+
+{% for role in roles %}
+<button class="course-btn"
+onclick="location.href='/career/{{ role }}'">
+{{ role }}
+</button>
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+</html>

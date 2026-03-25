@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Select Level</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<img src="{{ url_for('static', filename='class_bg.jpg') }}" class="bg-image">
+<div class="overlay">
+
+<h1 class="title">Choose Your Level</h1>
+
+<div class="btn-group">
+<button class="btn orange" onclick="goNext('10th')">10th</button>
+<button class="btn purple" onclick="goNext('Intermediate')">Intermediate</button>
+<button class="btn blue" onclick="goNext('Diploma')">Diploma</button>
+</div>
+
+</div>
+
+<script>
+function goNext(level){
+window.location.href = "/courses/" + level;}
+</script>
+
+</body>
+</html>
